@@ -2,14 +2,20 @@ import Image from "next/image";
 import PreTitle from "./pre-title";
 import Button from "./button";
 
+import { motion } from "motion/react";
+import { slide } from "@/lib/motion";
+
 const About = () => {
   return (
-    <section
-      id="about"
-      className="container mx-auto pt-16 lg:pt-32 px-4 lg:px-0"
-    >
+    <section id="about" className="container mx-auto pt-16 px-4 lg:px-0">
       <div className="flex flex-col gap-12 lg:gap-0 lg:flex-row lg:items-center">
-        <div className="flex-1">
+        <motion.div
+          variants={slide({ direction: "left", duration: 0.8, distance: 30 })}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: false, amount: 0.8 }}
+          className="flex-1"
+        >
           <div className="max-w-135">
             <PreTitle text={"Tentang Kami"} center={""} />
             <h2 className="heading2 font-bold mb-6">
@@ -25,7 +31,7 @@ const About = () => {
             </p>
             <div className="w-max flex flex-col text-right mb-10">
               <Image
-                src={"/images/signature.svg"}
+                src={"/assets/img/about/signature.svg"}
                 width={100}
                 height={38}
                 alt={"ttd"}
@@ -34,18 +40,24 @@ const About = () => {
             </div>
           </div>
           <Button text="Hubungi Kami" />
-        </div>
-        <div className="flex-1 lg:flex lg:justify-center">
+        </motion.div>
+        <motion.div
+          variants={slide({ direction: "right", duration: 0.8, distance: 30 })}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: false, amount: 0.8 }}
+          className="flex-1 lg:flex lg:justify-center"
+        >
           <div className="lg:w-111 h-123.25 relative">
             <div className="hidden l lg:flex w-111 h-123.25 bg-chart-5 absolute -top-4 -left-4 -z-10"></div>
             <Image
-              src={"/images/about.jpg"}
+              src={"/assets/img/about/img.jpg"}
               width={444}
               height={493}
               alt="about"
             />
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

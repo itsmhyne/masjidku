@@ -127,7 +127,7 @@
 /* ----- Custom Css ----- */
 
 .bg-hero {
-  background-image: url("/images/bg-hero.jpg");
+  background-image: url("/assets/img/hero/bg.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
